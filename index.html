@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ehsan Tours & Travel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+ <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:        #1A8FD1;
+      --blue-dark:   #0D6FA8;
+      --blue-deeper: #084E7A;
+      --blue-light:  #E3F4FD;
+      --blue-mid:    #3BA8E8;
+      --sky:         #87CEEB;
+      --white:       #FFFFFF;
+      --off-white:   #F5FBFF;
+      --text:        #0F2A3D;
+      --muted:       #5A7A90;
+      --border:      #C8E8F8;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--white);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ─── HEADER ─── */
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      background: var(--white);
+      box-shadow: 0 2px 24px rgba(26,143,209,0.12);
+      height: 70px;
+      display: flex; align-items: center;
+      padding: 0 6vw;
+      justify-content: space-between;
+    }
+
+    .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .logo-icon {
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, var(--blue-dark), var(--blue-mid));
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; box-shadow: 0 4px 14px rgba(26,143,209,0.35);
+    }
+    
+    .logo-text strong {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; color: var(--text); display: block; line-height: 1.2;
+    }
+    .logo-text span { font-size: 0.72rem; color: var(--blue); letter-spacing: 0.08em; font-weight: 600; text-transform: uppercase; }
+
+    nav { display: flex; align-items: center; gap: 32px; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 0.88rem; font-weight: 500; transition: color 0.2s; }
+    nav a:hover { color: var(--blue); }
+    .nav-cta {
+      background: linear-gradient(135deg, var(--blue-dark), var(--blue-mid));
+      color: var(--white) !important;
+      padding: 9px 22px; border-radius: 50px;
+      font-weight: 600 !important; font-size: 0.85rem !important;
+      box-shadow: 0 4px 14px rgba(26,143,209,0.35);
+      transition: transform 0.2s, box-shadow 0.2s !important;
+    }
+    .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(26,143,209,0.45) !important; }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--text); border-radius: 2px; }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      padding-top: 70px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      background: linear-gradient(145deg, var(--blue-deeper) 0%, var(--blue-dark) 50%, var(--blue) 100%);
+      padding: 80px 5vw 80px 8vw;
+      display: flex; flex-direction: column; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .hero-left::before {
+      content: '';
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse at top right, rgba(135,206,235,0.18) 0%, transparent 60%),
+                  url("data:image/svg+xml,%3Csvg width='52' height='52' viewBox='0 0 52 52' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='26' cy='26' r='1.5' fill='%23ffffff' fill-opacity='0.05'/%3E%3C/svg%3E");
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25);
+      color: #c8eeff; font-size: 0.76rem; font-weight: 600; letter-spacing: 0.1em;
+      padding: 6px 16px; border-radius: 50px; width: fit-content;
+      margin-bottom: 28px;
+      animation: fadeUp 0.7s ease both;
+    }
+
+    .hero-left h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3.3rem);
+      color: var(--white); line-height: 1.15; margin-bottom: 22px;
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+    .hero-left h1 em { color: var(--sky); font-style: italic; display: block; }
+
+    .hero-desc {
+      color: rgba(255,255,255,0.72); font-size: 0.97rem; line-height: 1.78;
+      margin-bottom: 36px; max-width: 420px;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; animation: fadeUp 0.7s 0.3s ease both; }
+    .btn-primary {
+      background: var(--white); color: var(--blue-dark);
+      font-weight: 700; padding: 13px 28px; border-radius: 50px;
+      text-decoration: none; font-size: 0.9rem;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,0,0,0.25); }
+    .btn-outline {
+      border: 1.5px solid rgba(255,255,255,0.45); color: var(--white);
+      font-weight: 500; padding: 13px 28px; border-radius: 50px;
+      text-decoration: none; font-size: 0.9rem;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.8); }
+
+    .hero-right { position: relative; overflow: hidden; }
+    .hero-right img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero-right::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, rgba(8,78,122,0.3), transparent 60%);
+    }
+
+    /* INFO BAR */
+    .info-bar {
+      background: linear-gradient(135deg, var(--blue-dark), var(--blue));
+      display: flex; align-items: center; justify-content: center;
+      flex-wrap: wrap;
+    }
+    .info-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 14px 26px;
+      color: rgba(255,255,255,0.9); font-size: 0.84rem;
+      border-right: 1px solid rgba(255,255,255,0.18);
+    }
+    .info-item:last-child { border-right: none; }
+    .info-item a { color: inherit; text-decoration: none; }
+    .info-item a:hover { color: var(--sky); }
+
+    /* ─── SECTIONS ─── */
+    section { padding: 88px 6vw; }
+    .section-label {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em;
+      color: var(--blue); text-transform: uppercase; margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      color: var(--text); line-height: 1.2; margin-bottom: 14px;
+    }
+    .section-sub { color: var(--muted); font-size: 0.95rem; line-height: 1.75; max-width: 520px; }
+    .section-head { margin-bottom: 52px; }
+    .title-line { display: flex; align-items: center; gap: 16px; margin-bottom: 48px; flex-wrap: wrap; }
+    .title-line .section-title { margin-bottom: 0; flex-shrink: 0; }
+    .title-divider { flex: 1; height: 1.5px; background: linear-gradient(to right, var(--border), transparent); min-width: 40px; }
+
+    /* ─── SERVICES ─── */
+    #services { background: var(--off-white); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--white);
+      border-radius: 18px; overflow: hidden;
+      border: 1.5px solid var(--border);
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    }
+    .service-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 22px 55px rgba(26,143,209,0.15);
+      border-color: var(--blue);
+    }
+
+    .svc-img { width: 100%; height: 178px; overflow: hidden; position: relative; }
+    .svc-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+    .service-card:hover .svc-img img { transform: scale(1.07); }
+    .svc-img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent 45%, rgba(8,78,122,0.55));
+    }
+    .svc-tag {
+      position: absolute; top: 12px; left: 12px;
+      background: var(--blue); color: var(--white);
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em;
+      padding: 4px 11px; border-radius: 50px; text-transform: uppercase;
+    }
+
+    .svc-body { padding: 20px 22px 26px; }
+    .svc-icon-wrap {
+      width: 42px; height: 42px;
+      background: var(--blue-light); border-radius: 11px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; margin-bottom: 14px;
+    }
+    .service-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem; color: var(--text); margin-bottom: 8px;
+    }
+    .service-card p { font-size: 0.83rem; color: var(--muted); line-height: 1.65; }
+
+    /* ─── ABOUT ─── */
+    #about {
+      background: var(--white);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+    }
+    .about-img {
+      border-radius: 20px; overflow: hidden; height: 420px;
+      box-shadow: 14px 14px 0 var(--blue-light);
+    }
+    .about-img img { width: 100%; height: 100%; object-fit: cover; }
+
+    .about-content .section-title { margin-bottom: 18px; }
+    .about-content p { color: var(--muted); line-height: 1.8; margin-bottom: 18px; font-size: 0.95rem; }
+
+    .stat-row { display: flex; gap: 28px; flex-wrap: wrap; margin-top: 28px; }
+    .stat-box {
+      background: var(--blue-light); border-radius: 14px;
+      padding: 16px 22px; text-align: center; flex: 1; min-width: 90px;
+    }
+    .stat-box .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 900; color: var(--blue-dark); line-height: 1;
+    }
+    .stat-box p { font-size: 0.76rem; color: var(--muted); margin-top: 5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+
+    /* ─── WHY US ─── */
+    #why {
+      background: linear-gradient(145deg, var(--blue-deeper) 0%, var(--blue-dark) 55%, var(--blue) 100%);
+      color: var(--white);
+    }
+    #why .section-title { color: var(--white); }
+    #why .section-sub { color: rgba(255,255,255,0.62); }
+    #why .section-label { color: var(--sky); }
+
+    .why-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap: 22px; }
+    .why-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px; padding: 32px 24px; text-align: center;
+      transition: background 0.3s, border-color 0.3s, transform 0.3s;
+    }
+    .why-card:hover { background: rgba(255,255,255,0.12); border-color: rgba(135,206,235,0.5); transform: translateY(-4px); }
+    .why-card .w-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem; font-weight: 900; color: var(--sky); line-height: 1; margin-bottom: 10px;
+    }
+    .why-card h4 { font-size: 1rem; font-weight: 600; margin-bottom: 8px; }
+    .why-card p { font-size: 0.82rem; color: rgba(255,255,255,0.55); line-height: 1.65; }
+
+    /* ─── CONTACT ─── */
+    #contact { background: var(--off-white); }
+
+    .contact-wrap { display: grid; grid-template-columns: 1fr 1.15fr; gap: 50px; align-items: start; }
+
+    .c-detail { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 22px; }
+    .c-icon {
+      width: 46px; height: 46px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--blue-dark), var(--blue-mid));
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; box-shadow: 0 4px 12px rgba(26,143,209,0.3);
+    }
+    .c-text strong { display: block; font-size: 0.76rem; color: var(--text); font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 3px; }
+    .c-text span, .c-text a { font-size: 0.9rem; color: var(--muted); text-decoration: none; line-height: 1.6; }
+    .c-text a:hover { color: var(--blue); }
+
+    .contact-form {
+      background: var(--white); border-radius: 20px; padding: 38px;
+      box-shadow: 0 12px 50px rgba(26,143,209,0.1);
+      border: 1.5px solid var(--border);
+    }
+    .contact-form h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; color: var(--text); margin-bottom: 28px;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; font-size: 0.76rem; font-weight: 700; color: var(--text); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 7px; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%; border: 1.5px solid var(--border); border-radius: 10px;
+      padding: 12px 14px; font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.9rem; color: var(--text); background: var(--off-white);
+      outline: none; transition: border-color 0.2s, background 0.2s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--blue); background: var(--white); }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+
+    .btn-submit {
+      width: 100%;
+      background: linear-gradient(135deg, var(--blue-dark), var(--blue-mid));
+      color: var(--white); font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.95rem; font-weight: 700;
+      padding: 14px; border: none; border-radius: 50px; cursor: pointer;
+      box-shadow: 0 6px 20px rgba(26,143,209,0.35);
+      transition: transform 0.2s, box-shadow 0.2s; margin-top: 4px;
+    }
+    .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(26,143,209,0.45); }
+
+    /* MAP */
+    .map-strip {
+      background: var(--blue-deeper);
+      padding: 14px 6vw;
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      color: rgba(255,255,255,0.8); font-size: 0.88rem; flex-wrap: wrap; text-align: center;
+    }
+    .map-strip a { color: var(--sky); font-weight: 600; text-decoration: none; }
+    .map-strip a:hover { text-decoration: underline; }
+
+    /* FOOTER */
+    footer {
+      background: var(--blue-deeper);
+      color: rgba(255,255,255,0.45);
+      text-align: center; padding: 28px 6vw; font-size: 0.82rem;
+      border-top: 1px solid rgba(135,206,235,0.2);
+    }
+    footer span { color: var(--sky); }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      #hero { grid-template-columns: 1fr; }
+      .hero-right { height: 300px; }
+      #about { grid-template-columns: 1fr; }
+      .about-img { height: 250px; box-shadow: 6px 6px 0 var(--blue-light); }
+      .contact-wrap { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      nav { display: none; flex-direction: column; position: absolute; top: 70px; left: 0; right: 0;
+        background: var(--white); padding: 20px 6vw; gap: 18px;
+        border-bottom: 2px solid var(--blue-light); box-shadow: 0 10px 30px rgba(26,143,209,0.1); }
+      nav.open { display: flex; }
+      .hamburger { display: flex; }
+      .info-item { padding: 10px 14px; font-size: 0.8rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .hero-left { padding: 60px 6vw; }
+      section { padding: 70px 5vw; }
+      #about { padding: 70px 5vw; }
+    }
+    @media (max-width: 480px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .why-cards { grid-template-columns: repeat(2, 1fr); }
+      .stat-row { gap: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+<a class="logo" href="#hero">
+  <div class="logo-icon">
+    <img src="./assets/aero1.png" alt="Airplane Icon" width="50" height="50">
+  </div>
+
+  <div class="logo-text">
+    <strong>Ehsan Tours and Travels</strong>
+    <span>Trusted by the Community </span>
+  </div>
+</a>
+  <nav id="mainNav">
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#why">Why Us</a>
+    <a href="#contact">Contact</a>
+    <a href="tel:+919535856676" class="nav-cta">📞 Call Now</a>
+  </nav>
+  <button class="hamburger" onclick="toggleNav()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- HERO -->
+<div id="hero">
+  <div class="hero-left">
+    <div class="hero-badge">🌟 Trusted Travel Services · Madikeri, Coorg</div>
+    <h1>Your Journey<em>Starts Here.</em></h1>
+    <p class="hero-desc">
+      Air tickets, train bookings, passport &amp; all government document services — Ehsan Tours &amp; Travel is your trusted one-stop destination in the heart of Madikeri.
+    </p>
+    <div class="hero-btns">
+      <a href="#services" class="btn-primary">Our Services</a>
+      <a href="#contact" class="btn-outline">Contact Us</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1488085061387-422e29b40080?w=900&auto=format&fit=crop&q=80" alt="Travel"/>
+  </div>
+</div>
+
+<!-- INFO BAR -->
+<!--<div class="info-bar">
+  <div class="info-item">📍 <span>No.47 Mahadevpet, Madikeri, Kodagu</span></div>
+  <div class="info-item">📞 <a href="tel:+919535856676">+91 95358 56676</a></div>
+  <div class="info-item">✉️ <a href="mailto:ehsantoursandtravels@gmail.com">ehsantoursandtravels@gmail.com</a></div>
+  <div class="info-item">⏰ <span>Mon–Sat: 10 AM – 5 PM &nbsp;|&nbsp; <strong style="color:#b8e8ff">Sun: Closed</strong></span></div>
+</div>
+-->
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-head reveal">
+    <div class="section-label">What We Offer</div>
+    <div class="title-line">
+      <h2 class="section-title">Our Services</h2>
+      <div class="title-divider"></div>
+    </div>
+    <p class="section-sub">Complete travel booking &amp; government document assistance — all under one roof in Madikeri.</p>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="svc-img">
+        <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=600&auto=format&fit=crop&q=80" alt="Air Ticket"/>
+        <div class="svc-img-overlay"></div>
+        <span class="svc-tag">Travel</span>
+      </div>
+      <div class="svc-body">
+        <div class="svc-icon-wrap">✈️</div>
+        <h3>Air Ticket Booking</h3>
+        <p>Domestic &amp; international flight tickets at best prices with instant confirmation.</p>
+      </div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="svc-img">
+        <img src="https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=600&auto=format&fit=crop&q=80" alt="Train Ticket"/>
+        <div class="svc-img-overlay"></div>
+        <span class="svc-tag">Travel</span>
+      </div>
+      <div class="svc-body">
+        <div class="svc-icon-wrap">🚆</div>
+        <h3>Train Ticket</h3>
+        <p>IRCTC train ticket bookings for all classes &amp; routes across India.</p>
+      </div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="svc-img">
+        <img src="https://images.unsplash.com/photo-1614531341773-3bff8b7cb3fc?w=600&auto=format&fit=crop&q=80" alt="Passport"/>
+        <div class="svc-img-overlay"></div>
+        <span class="svc-tag">Document</span>
+      </div>
+      <div class="svc-body">
+        <div class="svc-icon-wrap">🛂</div>
+        <h3>Passport Services</h3>
+        <p>New application, renewal &amp; tatkal passport assistance with full documentation support.</p>
+      </div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="svc-img">
+        <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600&auto=format&fit=crop&q=80" alt="PAN Card"/>
+        <div class="svc-img-overlay"></div>
+        <span class="svc-tag">Document</span>
+      </div>
+      <div class="svc-body">
+        <div class="svc-icon-wrap">🪪</div>
+        <h3>PAN Card</h3>
+        <p>New PAN card application &amp; corrections for individuals and businesses.</p>
+      </div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="svc-img">
+        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&auto=format&fit=crop&q=80" alt="Aadhaar"/>
+        <div class="svc-img-overlay"></div>
+        <span class="svc-tag">Document</span>
+      </div>
+      <div class="svc-body">
+        <div class="svc-icon-wrap">🏠</div>
+        <h3>Aadhaar Address Change</h3>
+        <p>Update your Aadhaar address quickly &amp; accurately through official channels.</p>
+      </div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="svc-img">
+        <img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=600&auto=format&fit=crop&q=80" alt="Voter ID"/>
+        <div class="svc-img-overlay"></div>
+        <span class="svc-tag">Document</span>
+      </div>
+      <div class="svc-body">
+        <div class="svc-icon-wrap">🗳️</div>
+        <h3>Voter ID Apply</h3>
+        <p>New voter ID registration and name/address corrections in electoral rolls.</p>
+      </div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="svc-img">
+        <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=600&auto=format&fit=crop&q=80" alt="Driving License"/>
+        <div class="svc-img-overlay"></div>
+        <span class="svc-tag">License</span>
+      </div>
+      <div class="svc-body">
+        <div class="svc-icon-wrap">🚗</div>
+        <h3>Driving License LLR</h3>
+        <p>Learner's Licence (LLR) application and guidance for all vehicle categories.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-img reveal">
+  
+<img src="./assets/hillstation.jpg" alt="Hill Station"/></div>
+  <div class="about-content reveal">
+    <div class="section-label">About Us</div>
+    <h2 class="section-title">Serving Madikeri<br/>with Pride</h2>
+    <p>Ehsan Tours &amp; Travel is a trusted name in Madikeri, Kodagu. Owned and operated by <strong>Mohammed Ehsan</strong>, we help the local community with travel bookings and essential government documentation services.</p>
+    <p>Whether you need to book a flight, apply for a passport, or update your Aadhaar, we handle every task with care, speed, and accuracy — so you don't have to worry about the paperwork.</p>
+    <div class="stat-row">
+      <div class="stat-box"><div class="num">7+</div><p>Services</p></div>
+      <div class="stat-box"><div class="num">100%</div><p>Satisfaction</p></div>
+      <div class="stat-box"><div class="num">Fast</div><p>Turnaround</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="section-head reveal">
+    <div class="section-label">Why Choose Us</div>
+    <h2 class="section-title">Trusted by the Community</h2>
+    <p class="section-sub">We combine local expertise with reliable service to make every visit worthwhile.</p>
+  </div>
+  <div class="why-cards">
+    <div class="why-card reveal">
+      <div class="w-num">100%</div>
+      <h4>Reliable Accuracy</h4>
+      <p>Every application and booking handled with precision and accountability.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="w-num">7+</div>
+      <h4>Services in One Place</h4>
+      <p>Travel to government documents — no need to visit multiple offices.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="w-num">Fast</div>
+      <h4>Quick Processing</h4>
+      <p>Minimal waiting time with efficient and experienced document handling.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="w-num">Local</div>
+      <h4>Community First</h4>
+      <p>Proudly serving residents of Madikeri and the Kodagu region.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-head reveal">
+    <div class="section-label">Contact</div>
+    <h2 class="section-title">Get In Touch</h2>
+    <p class="section-sub">Walk in anytime during business hours — no appointment needed for most services.</p>
+  </div>
+  <div class="contact-wrap">
+    <div class="reveal">
+       <div class="c-detail">
+        <div class="c-icon">👤</div>
+        <div class="c-text">
+          <strong>Proprietor</strong>
+          <span>Mohammed Ehsan</span>
+        </div>
+      </div>
+      <div class="c-detail">
+        <div class="c-icon">🏠</div>
+        <div class="c-text">
+          <strong>Address</strong>
+          <span>Mahadevpet, Madikeri, Kodagu, Karnataka</span>
+        </div>
+      </div>
+   <div class="c-detail">
+  <div class="c-icon">
+    <i class="fa-solid fa-phone"></i>
+  </div>
+  <div class="c-text">
+    <strong>Phone</strong>
+    <a href="tel:+919535856676">+91 95358 56676</a>
+  </div>
+</div>
+
+<div class="c-detail">
+  <div class="c-icon">
+    <i class="fa-brands fa-whatsapp"></i>
+  </div>
+  <div class="c-text">
+    <strong>WhatsApp</strong>
+    <a href="https://wa.me/919535856676" target="_blank">+91 95358 56676</a>
+  </div>
+</div>
+     
+      <div class="c-detail">
+        <div class="c-icon">✉️</div>
+        <div class="c-text">
+          <strong>Email</strong>
+          <a href="mailto:ehsantoursandtravels@gmail.com">ehsantoursandtravels@gmail.com</a>
+        </div>
+      </div>
+     
+      <div class="c-detail">
+        <div class="c-icon">⏰</div>
+        <div class="c-text">
+          <strong>Business Hours</strong>
+          <span>Monday – Saturday: 10:00 AM – 5:00 PM<br/><span style="color:var(--blue);font-weight:600;">Sunday: Closed</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form reveal">
+      <h3>Send an Enquiry</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="Full name"/>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="+91 XXXXX XXXXX"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Service Required</label>
+        <select>
+          <option value="">Select a service…</option>
+          <option>Air Ticket Booking</option>
+          <option>Train Ticket</option>
+          <option>Passport Services</option>
+          <option>PAN Card</option>
+          <option>Aadhaar Address Change</option>
+          <option>Voter ID Apply</option>
+          <option>Driving License LLR</option>
+          <option>Others</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Describe your requirement…"></textarea>
+      </div>
+      <button class="btn-submit" onclick="handleEnquiry()">Send Enquiry in Whatsapp</button>
+    </div>
+  </div>
+</section>
+
+<!-- MAP STRIP -->
+<div class="map-strip">
+  📍 No.47 Mahadevpet, Madikeri, Kodagu, Karnataka &nbsp;—;
+  <a href="https://maps.app.goo.gl/iFKUzCQLFcLUdCsv9" target="_blank">Open in Google Maps →</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <span>Ehsan Tours & Travel</span> &nbsp;|&nbsp; All Rights Reserved</p>
+</footer>
+
+<script>
+  function toggleNav() {
+    document.getElementById('mainNav').classList.toggle('open');
+  }
+  document.querySelectorAll('#mainNav a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('mainNav').classList.remove('open'));
+  });
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 90);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  function handleEnquiry() {
+    const name  = document.querySelector('.contact-form input[type=text]').value.trim();
+    const phone = document.querySelector('.contact-form input[type=tel]').value.trim();
+    if (!name || !phone) { alert('Please fill in your name and phone number.'); return; }
+    alert(`Thank you, ${name}!\n\nWe will contact you on ${phone} shortly.\n\n— Ehsan Tours & Travel`);
+  }
+</script>
+<script>
+function handleEnquiry() {
+
+  var name = document.querySelector('input[type="text"]').value;
+  var phone = document.querySelector('input[type="tel"]').value;
+  var service = document.querySelector('select').value;
+  var message = document.querySelector('textarea').value;
+
+  var whatsappNumber = "+919535856676";   // replace with your number
+
+  var text = "New Enquiry from Website\n\n"
+  + "Name: " + name + "\n"
+  + "Phone: " + phone + "\n"
+  + "Service: " + service + "\n"
+  + "Message: " + message;
+
+  var url = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(text);
+
+  window.open(url, "_blank");
+}
+</script>
+</body>
+</html>
